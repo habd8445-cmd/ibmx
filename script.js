@@ -32,7 +32,7 @@ const recommendations = {
         { 
             name: "Egypt - Giza", 
             desc: "Witness the ancient Pyramids and rich cultural heritage.", 
-            img: "ضع_هنا_رابط_الصورة_المباشر_للأهرامات"
+            img: "https://upload.wikimedia.org/wikipedia/commons/e/e3/Kheops-Pyramid.jpg"
         }
     ]
 };
