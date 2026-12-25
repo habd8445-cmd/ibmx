@@ -15,12 +15,12 @@ const recommendations = {
         { 
             name: "Angkor Wat, Cambodia", 
             desc: "The largest religious monument in the world.", 
-            img: "ضع_هنا_رابط_الصورة_المباشر_لأنغكور_وات"
+            img: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Angkor-Wat-from-the-air.JPG/1280px-Angkor-Wat-from-the-air.JPG"
         },
         { 
             name: "Kinkaku-ji, Japan", 
             desc: "The famous Golden Pavilion Zen Buddhist temple in Kyoto.", 
-            img: "ضع_هنا_رابط_الصورة_المباشر_لكينكاكو_جي"
+            img: "https://upload.wikimedia.org/wikipedia/commons/5/55/Kyoto_Rokuon-ji_Kinkaku_01.jpg"
         }
     ],
     country: [
