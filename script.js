@@ -1,15 +1,39 @@
 const recommendations = {
     beach: [
-        { name: "Bora Bora Beach", desc: "Crystal clear turquoise waters and overwater bungalows.", img: "https://unsplash.com" },
-        { name: "Maldives Beach", desc: "White sandy beaches and vibrant coral reefs.", img: "https://unsplash.com" }
+        { 
+            name: "Bora Bora Beach", 
+            desc: "Crystal clear turquoise waters and overwater bungalows.", 
+            img: "https://images.unsplash.com/photo-1552832230-c0197dd311b5?q=80&w=800&auto=format&fit=crop"
+        },
+        { 
+            name: "Maldives Beach", 
+            desc: "White sandy beaches and vibrant coral reefs.", 
+            img: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?q=80&w=800&auto=format&fit=crop"
+        }
     ],
     temple: [
-        { name: "Angkor Wat, Cambodia", desc: "The largest religious monument in the world.", img: "https://unsplash.com" },
-        { name: "Kinkaku-ji, Japan", desc: "The famous Golden Pavilion Zen Buddhist temple in Kyoto.", img: "https://unsplash.com" }
+        { 
+            name: "Angkor Wat, Cambodia", 
+            desc: "The largest religious monument in the world.", 
+            img: "ضع_هنا_رابط_الصورة_المباشر_لأنغكور_وات"
+        },
+        { 
+            name: "Kinkaku-ji, Japan", 
+            desc: "The famous Golden Pavilion Zen Buddhist temple in Kyoto.", 
+            img: "ضع_هنا_رابط_الصورة_المباشر_لكينكاكو_جي"
+        }
     ],
     country: [
-        { name: "Italy - Rome", desc: "Explore historic ruins, art, and world-famous cuisine.", img: "https://unsplash.com" },
-        { name: "Egypt - Giza", desc: "Witness the ancient Pyramids and rich cultural heritage.", img: "https://unsplash.com" }
+        { 
+            name: "Italy - Rome", 
+            desc: "Explore historic ruins, art, and world-famous cuisine.", 
+            img: "https://images.unsplash.com/photo-1552832230-c0197dd311b5?q=80&w=800&auto=format&fit=crop"
+        },
+        { 
+            name: "Egypt - Giza", 
+            desc: "Witness the ancient Pyramids and rich cultural heritage.", 
+            img: "ضع_هنا_رابط_الصورة_المباشر_للأهرامات"
+        }
     ]
 };
 
@@ -19,25 +43,26 @@ function searchRecommendations() {
     container.innerHTML = '';
 
     let items = [];
-    if (query.includes('beach')) items = recommendations.beach;
-    else if (query.includes('temple')) items = recommendations.temple;
-    else if (query.includes('country') || query.includes('italy') || query.includes('egypt')) items = recommendations.country;
-    else {
+    if (query.includes('beach')) {
+        items = recommendations.beach;
+    } else if (query.includes('temple')) {
+        items = recommendations.temple;
+    } else if (query.includes('country') || query.includes('italy') || query.includes('egypt')) {
+        items = recommendations.country;
+    } else {
         container.innerHTML = '<p>Please search for: <b>beach</b>, <b>temple</b>, or <b>country</b>.</p>';
         return;
     }
 
-    items.forEach(item => {
-        container.innerHTML += `
-            <div class="card">
-                <img src="${item.img}" alt="${item.name}">
-                <div class="card-body">
-                    <h3>${item.name}</h3>
-                    <p>${item.desc}</p>
-                </div>
+    container.innerHTML = items.map(item => `
+        <div class="card">
+            <img src="${item.img}" alt="${item.name}" loading="lazy" style="width:100%; height:220px; object-fit:cover;">
+            <div class="card-body">
+                <h3>${item.name}</h3>
+                <p>${item.desc}</p>
             </div>
-        `;
-    });
+        </div>
+    `).join('');
 }
 
 function clearSearch() {
